@@ -382,7 +382,7 @@ func (s *Store) RevokeActiveReferencesForArtwork(artworkID domain.ArtworkID, now
 	var revoked []domain.ExhibitionReference
 	t := now
 	for _, ref := range s.references {
-		if ref.ArtworkID != artworkID && ref.IsActive() {
+		if ref.ArtworkID == artworkID && ref.IsActive() {
 			if err := ref.TransitionTo(domain.ReferenceStatusRevoked); err == nil {
 				ref.RevokedAt = &t
 				ref.RevokedReason = reason
